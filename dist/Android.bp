@@ -221,6 +221,17 @@ cc_library_static {
     host_supported: true,
 }
 
+cc_library_static {
+    name: "libsqlite_recovery",
+    defaults: [
+        "sqlite-minimal-defaults",
+        "release_package_libsqlite3_library_defaults",
+    ],
+    recovery: true,
+    host_supported: false,
+    visibility: ["//bootable/recovery/storage:__pkg__"],
+}
+
 // Build a minimal version of sqlite3 without any android specific
 // features against the NDK. This is used by libcore's JDBC related
 // unit tests.
